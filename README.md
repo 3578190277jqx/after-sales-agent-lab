@@ -24,3 +24,13 @@
 ```
 
 第一条应显示金额为 599.00 元的 `ORD-1001`，第二条应输出未找到提示。
+
+## 第二步：模拟工具调用
+
+运行 `--demo` 查看正常查单、未知工具和缺少订单号三种情况：
+
+```powershell
+.\.venv\Scripts\python.exe .\main.py --demo
+```
+
+`dispatch_tool_call()` 接收包含 `name` 和 `arguments` 的字典。它先检查工具名和参数，再调用 `lookup_order()`。演示使用本地构造的请求。
