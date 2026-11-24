@@ -54,3 +54,14 @@ if (-not (Test-Path -LiteralPath .env)) { Copy-Item .env.example .env }
 ```
 
 模型根据问题提出工具调用，程序用本地模拟订单执行查询。查到时将结果交回模型生成答复，查不到时直接显示工具错误。缺少订单号时，预期由模型提示补充。
+
+## 第四步：用 LangGraph 编排查订单
+
+在项目目录按第三步的依赖安装命令安装 `requirements.txt`，再运行：
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 .\graph_demo.py ORD-1002
+.\.venv\Scripts\python.exe -X utf8 .\graph_demo.py ORD-9999
+```
+
+查单节点复用原有的 `dispatch_tool_call()`。图根据查询结果走向成功或错误节点，并返回 `answer`。省略订单号会依次演示这两条路径。该练习使用本地模拟数据，可以离线运行。
